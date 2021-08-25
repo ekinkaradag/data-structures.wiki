@@ -4,8 +4,8 @@
   - [`size()`](#size)
   - [`isEmpty()`](#isEmpty)
   - [`insertToStart(element)`](#insertToStart)
-  - insertToEnd(element)
-  - remove(index, element)
+  - [`insertToEnd(element)`](#insertToEnd)
+  - [`remove(index, element)`](#remove)
   - find(element)
   - getElementByIndex(index)
   - reverse()
@@ -44,6 +44,11 @@ customList.insertToStart(2)
 customList.insertToStart(3)
 print(customList.size())     # It will print 3
 ```
+
+**Output:**
+```
+3
+```
 ---
 <br>
 
@@ -58,6 +63,12 @@ print(customList.isEmpty())     # It will print True
 # Add an element to the Linked List
 customList.insertToStart(1)
 print(customList.isEmpty())     # It will print False
+```
+
+**Output:**
+```
+True
+False
 ```
 ---
 <br>
@@ -76,11 +87,73 @@ customList.insertToStart("first")
 customList.printToConsole()
 ```
 
-**The output:**
+**Output:**
 ```
 first
 second
 third
+```
+---
+<br>
+
+### <a name="insertToEnd"></a>`insertToEnd(element)`
+It takes an element, makes a [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) out of it and inserts the [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) at the end of the linked list
+
+**Example:**
+```python
+customList = LinkedList()
+
+# Add elements to the Linked List
+customList.insertToEnd("first")
+customList.insertToEnd("second")
+customList.insertToEnd("third")
+customList.printToConsole()
+```
+
+**Output:**
+```
+first
+second
+third
+```
+---
+<br>
+
+### <a name="remove"></a>`remove(index, element)`
+Remove the element from the linked list either by passing the `element`'s `index`, or the `element` itself as an argument. If the `element` argument is passed and there are more than one of this `element` in the linked list, only the first occurence will be removed.
+
+**Example 1:**
+```python
+customList = LinkedList([1, 2, 3, 1, 2, 3])
+
+customList.remove(element=3)
+customList.printToConsole()
+```
+
+**Output 1:**
+```
+1
+2
+1
+2
+3
+```
+
+**Example 2:**
+```python
+customList = LinkedList([1, 2, 3, 1, 2, 3])
+
+customList.remove(index=0)
+customList.printToConsole()
+```
+
+**Output 2:**
+```
+2
+3
+1
+2
+3
 ```
 ---
 <br>
