@@ -1,10 +1,9 @@
-# Linked List
 ## Content
 - [Implementation](#Implementation)
 - [Methods](#Methods)
   - [`size()`](#size)
   - [`isEmpty()`](#isEmpty)
-  - insertToStart(element)
+  - [`insertToStart(element)`](#insertToStart)
   - insertToEnd(element)
   - remove(index, element)
   - find(element)
@@ -35,7 +34,7 @@ customList = LinkedList([1, 2, 3])
 ### <a name="size"></a>`size()`
 It returns the number of nodes that are in the linked list.
 
-Example:
+**Example:**
 ```python
 customList = LinkedList()
 
@@ -51,7 +50,7 @@ print(customList.size())     # It will print 3
 ### <a name="isEmpty"></a>`isEmpty()`
 It returns a boolean value, whether the linked list is empty or not.
 
-Example:
+**Example:**
 ```python
 customList = LinkedList()
 print(customList.isEmpty())     # It will print True
@@ -59,6 +58,29 @@ print(customList.isEmpty())     # It will print True
 # Add an element to the Linked List
 customList.insertToStart(1)
 print(customList.isEmpty())     # It will print False
+```
+---
+<br>
+
+### <a name="insertToStart"></a>`insertToStart(element)`
+It takes an element, makes a [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) out of it and inserts the [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) at the beginning of the linked list
+
+**Example:**
+```python
+customList = LinkedList()
+
+# Add elements to the Linked List
+customList.insertToStart("third")
+customList.insertToStart("second")
+customList.insertToStart("first")
+customList.printToConsole()
+```
+
+**The output:**
+```
+first
+second
+third
 ```
 ---
 <br>
