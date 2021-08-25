@@ -1,4 +1,4 @@
-Double Link Node consists of 3 properties: `data`, `firstLink`, `secondLink`
+Double Link Node consists of 3 properties: `data`, `firstLink` and `secondLink`
 
 ---
 
