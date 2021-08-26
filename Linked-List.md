@@ -6,11 +6,11 @@
   - [`insertToStart(element)`](#insertToStart)
   - [`insertToEnd(element)`](#insertToEnd)
   - [`remove(index, element)`](#remove)
-  - find(element)
-  - getElementByIndex(index)
-  - reverse()
-  - hardCopyUsing(obj, printProcess)
-  - printToConsole()
+  - [`find(element)`](#find)
+  - [`getElementByIndex(index)`](#getElementByIndex)
+  - [`reverse()`](#reverse)
+  - [`hardCopyUsing(obj, printProcess)`](#hardCopyUsing)
+  - [`printToConsole()`](#printToConsole)
 
 ## <a name="Implementation"></a>Implementation
 First of all, import the `LinkedList` class. If the `Lib` folder is in the same location as the python script you are writing:
@@ -74,7 +74,7 @@ False
 <br>
 
 ### <a name="insertToStart"></a>`insertToStart(element)`
-It takes an element, makes a [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) out of it and inserts the [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) at the beginning of the linked list
+It takes an element, makes a [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) out of it and inserts the [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) at the beginning of the linked list.
 
 **Example:**
 ```python
@@ -97,7 +97,7 @@ third
 <br>
 
 ### <a name="insertToEnd"></a>`insertToEnd(element)`
-It takes an element, makes a [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) out of it and inserts the [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) at the end of the linked list
+It takes an element, makes a [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) out of it and inserts the [`SingleLinkNode`](https://github.com/ekinkaradag/data-structures/wiki/Single-Link-Node) at the end of the linked list.
 
 **Example:**
 ```python
@@ -157,3 +157,136 @@ customList.printToConsole()
 ```
 ---
 <br>
+
+### <a name="find"></a>`find(element)`
+It finds the specified element's first occurrence in the linked list and returns its index.
+
+**Example:**
+```python
+customList = LinkedList(["Orange", "Banana", "Apple", "Banana"])
+
+# Find "Banana" which the Linked List has 2 of them.
+index = customList.find("Banana")
+print(index)
+
+# Find another element which is unique
+index = customList.find("Apple")
+print(index)
+```
+
+**Output:**
+```
+1
+2
+```
+---
+<br>
+
+### <a name="getElementByIndex"></a>`getElementByIndex(index)`
+It returns the element of the linked list by passing the specified index as an argument.
+
+**Example:**
+```python
+customList = LinkedList(["Orange", "Banana", "Apple", "Banana"])
+
+# Get the element which is located at index 0
+element = customList.getElementByIndex(0)
+print(element)
+
+# Get the element which is located at index 3
+element = customList.getElementByIndex(3)
+print(element)
+```
+
+**Output:**
+```
+Orange
+Banana
+```
+---
+<br>
+
+### <a name="reverse"></a>`reverse()`
+It reverses  the linked list's order.
+
+**Example:**
+```python
+customList = LinkedList([1, 2, 3])
+customList.printToConsole()  #Print out the linked list in its current order
+print("---")
+customList.reverse()         # Reverse the linked list
+customList.printToConsole()  #Print out the linked list in its current order
+```
+
+**Output:**
+```
+1
+2
+3
+---
+3
+2
+1
+```
+---
+<br>
+
+### <a name="hardCopyUsing"></a>`hardCopyUsing(obj, printProcess=False)`
+It removes all the existing content from the current linked list and copies the contents of another linked list which is passed as an argument (`obj`).
+
+printProcess argument is `False` by default. If you pass this argument as `True`, it prints out every element copied to the list in real-time to the console. It is only recommended to pass this argument as `True` in debugging scenarios.
+
+**Example:**
+```python
+customList_one = LinkedList([1, 2, 3])
+customList_two = LinkedList(["Orange", "Banana", "Apple", "Banana"])
+
+print("Copying process:")
+customList_one.hardCopyUsing(customList_two, printProcess=True) # Prints out the process as well
+print("---\ncustomList_one:")
+customList_one.printToConsole()
+print("---\ncustomList_two:")
+customList_two.printToConsole()
+```
+
+**Output:**
+```
+Copying process:
+Orange
+Banana
+Apple
+Banana
+---
+customList_one:
+Orange
+Banana
+Apple
+Banana
+---
+customList_two:
+Orange
+Banana
+Apple
+Banana
+```
+---
+<br>
+
+### <a name="printToConsole"></a>`printToConsole()`
+It prints out the current linked list to the console in its current order.
+
+**Example:**
+```python
+customList = LinkedList(["Orange", "Banana", "Apple", "Banana"])
+
+customList.printToConsole()
+```
+
+**Output:**
+```
+Orange
+Banana
+Apple
+Banana
+```
+
